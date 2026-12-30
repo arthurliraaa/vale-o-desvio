@@ -1,0 +1,34 @@
+name: Atualizar preços
+
+on:
+  schedule:
+    # Quarta, 6h de Brasília: a ANP publica a semana até terça.
+    - cron: '0 9 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: precos
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dados
+      - run: npm run check && npm run build
+      - name: Enviar se houver preço novo
+        run: |
+          git add public/dados
+          git diff --cached --quiet && echo "Nada novo" && exit 0
+          git config user.name "Arthur Lira"
+          git config user.email "170978959+arthurliraaa@users.noreply.github.com"
+          git commit -m "Preços da ANP atualizados"
+          git push

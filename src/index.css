@@ -1,0 +1,598 @@
+:root {
+  --chao: #e8ebee;
+  --folha: #ffffff;
+  --asfalto: #23282d;
+  --texto: #23282d;
+  --suave: #57606a;
+  --risco: #c9d0d6;
+  --placa: #00693e;
+  --faixa: #f7c600;
+  --led: #ffb000;
+  --ruim: #a8271b;
+  --estreita: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  color-scheme: light;
+  font:
+    400 1.0625rem/1.5 Barlow,
+    system-ui,
+    sans-serif;
+  color: var(--texto);
+  background: var(--chao);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+summary {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--faixa);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--asfalto);
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.topo,
+main,
+footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  font: 700 1.25rem/1 var(--estreita);
+}
+main {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+}
+main > * {
+  min-width: 0;
+}
+footer {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 2.5rem;
+  font-size: 0.9375rem;
+  color: var(--suave);
+}
+footer a {
+  color: inherit;
+}
+
+h1 {
+  font: 700 clamp(2.25rem, 9vw, 3.75rem) / 1 var(--estreita);
+  text-wrap: balance;
+}
+h2 {
+  font: 700 1.625rem/1.15 var(--estreita);
+}
+.abertura {
+  display: grid;
+  gap: 1.5rem;
+}
+.onde {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--placa);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.aviso,
+.miudo {
+  color: var(--suave);
+}
+.miudo {
+  font-size: 0.9375rem;
+}
+
+/* Busca */
+.busca {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.busca label {
+  font-weight: 600;
+}
+.busca-campo {
+  position: relative;
+}
+.busca-campo svg {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--suave);
+}
+.busca-campo input,
+.filtro {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 0.875rem;
+  border: 2px solid var(--asfalto);
+  border-radius: 8px;
+  background: var(--folha);
+}
+.busca-campo input {
+  padding-left: 2.75rem;
+}
+.busca-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.busca-lista button {
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--risco);
+  border-radius: 8px;
+  background: var(--folha);
+  font-weight: 500;
+}
+.busca-lista small {
+  color: var(--suave);
+}
+
+/* Totem de preços: também é onde se escolhe o combustível */
+.totem {
+  padding: 0.875rem;
+  border-radius: 10px;
+  background: var(--asfalto);
+  color: #fff;
+}
+.totem h2 {
+  margin: 0 0 0.5rem 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #cdd4da;
+}
+.totem-linhas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+.totem button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.375rem 0.625rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: #15191c;
+  font: 600 1.0625rem/1.1 var(--estreita);
+  text-align: left;
+}
+.totem button[aria-pressed='true'] {
+  border-color: var(--faixa);
+}
+.digitos {
+  flex: none;
+  height: 1.5rem;
+}
+.digitos .aceso {
+  fill: var(--led);
+}
+.digitos .apagado {
+  fill: #23292e;
+}
+
+/* A resposta, como placa de estrada */
+.placa {
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: var(--placa);
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 4px var(--placa),
+    inset 0 0 0 7px #fff;
+  font: 600 1.5rem/1.15 var(--estreita);
+}
+.placa strong {
+  font-size: 1.75em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.placa-destino {
+  margin-top: 0.25rem;
+}
+.placa-conta {
+  margin-top: 0.75rem;
+  font:
+    500 1.0625rem/1.4 Barlow,
+    sans-serif;
+}
+
+.carro {
+  font-size: 1.1875rem;
+  line-height: 2.6;
+}
+.carro input {
+  width: 4.25rem;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 3px solid var(--asfalto);
+  border-radius: 6px 6px 0 0;
+  background: var(--folha);
+  font-weight: 600;
+  text-align: center;
+}
+.carro small {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--suave);
+}
+.medida,
+.modos {
+  display: inline-flex;
+  vertical-align: middle;
+  border: 1px solid #7b858e;
+  border-radius: 8px;
+  overflow: hidden;
+  line-height: 1.2;
+}
+.medida button,
+.modos button {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: var(--folha);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.medida button[aria-pressed='true'],
+.modos button[aria-pressed='true'] {
+  background: var(--asfalto);
+  color: #fff;
+}
+.medida button:focus-visible,
+.modos button:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+.onde-estou {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.descontos {
+  border: 1px solid var(--risco);
+  border-radius: 10px;
+  background: var(--folha);
+  scroll-margin-top: 1rem;
+}
+.descontos summary {
+  padding: 0.875rem 1rem;
+  font-weight: 600;
+}
+.descontos summary small {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--suave);
+}
+.descontos-corpo {
+  display: grid;
+  gap: 0.875rem;
+  padding: 0 1rem 1rem;
+}
+.apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.apps button {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid #7b858e;
+  border-radius: 8px;
+  background: var(--folha);
+  font-weight: 500;
+}
+.apps button[aria-pressed='true'] {
+  border-color: var(--asfalto);
+  background: var(--asfalto);
+  color: #fff;
+}
+.campos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.5rem;
+}
+.descontos label span {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.descontos input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.625rem;
+  border: 1px solid #7b858e;
+  border-radius: 6px;
+  background: var(--folha);
+}
+
+.bloco {
+  display: grid;
+  gap: 0.75rem;
+}
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 2px solid var(--asfalto);
+  border-radius: 8px;
+  background: var(--folha);
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Lista de postos */
+.postos {
+  border-radius: 10px;
+  background: var(--folha);
+  overflow: hidden;
+}
+.posto + .posto {
+  border-top: 1px solid var(--risco);
+}
+.posto-topo {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  align-items: start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.posto-topo:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+  outline-color: var(--asfalto);
+}
+.posto-preco {
+  font: 700 1.625rem/1.1 var(--estreita);
+  white-space: nowrap;
+}
+.posto-nome {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.posto-nome > * {
+  display: block;
+  line-height: 1.35;
+}
+.posto-nome b {
+  font-weight: 600;
+}
+.posto-nome span {
+  font-size: 0.9375rem;
+  color: var(--suave);
+}
+.posto-nome .bom {
+  margin-top: 0.25rem;
+}
+.posto-nome .bom,
+.bom {
+  font-weight: 600;
+  color: var(--placa);
+}
+.ruim {
+  font-weight: 600;
+  color: var(--ruim);
+}
+.posto-topo svg {
+  transition: rotate 0.15s;
+}
+.posto[data-aberto='true'] .posto-topo svg {
+  rotate: 180deg;
+}
+.posto-detalhe {
+  display: grid;
+  gap: 0.875rem;
+  padding: 0 1rem 1rem;
+}
+.desvio input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--placa);
+}
+.desvio p {
+  font-size: 1.1875rem;
+}
+.dica {
+  padding: 0.75rem 0.875rem 0.25rem;
+  border-radius: 8px;
+  background: #fff3c2;
+}
+.dica .link {
+  display: block;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.modos button {
+  flex: 1;
+}
+
+/* Mapa */
+.mapa {
+  height: min(60svh, 28rem);
+  border-radius: 10px;
+  background: #dde3e8;
+  /* Prende as camadas do mapa abaixo do resto da página. */
+  isolation: isolate;
+}
+p.mapa {
+  display: grid;
+  place-items: center;
+}
+.mapa.leaflet-container {
+  font: inherit;
+  font-size: 0.875rem;
+}
+.mapa .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  color: var(--asfalto);
+}
+.mapa .leaflet-control-attribution a {
+  color: #0b5394;
+  text-decoration: underline;
+}
+.mapa .pino {
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 7px;
+  background: var(--asfalto);
+  color: #fff;
+  font: 700 1.0625rem/1 var(--estreita);
+}
+.mapa .pino-bom {
+  background: var(--placa);
+}
+.mapa .pino-ponto {
+  border: 6px solid transparent;
+  border-radius: 50%;
+  background-clip: padding-box;
+}
+.mapa .pino-meu {
+  background: var(--faixa);
+  color: var(--asfalto);
+}
+.mapa .pino-escolhido {
+  outline: 3px solid var(--asfalto);
+  outline-offset: 1px;
+}
+
+/* Histórico */
+.grafico {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: var(--folha);
+}
+.grafico line {
+  stroke: var(--risco);
+}
+.grafico text {
+  font:
+    500 14px Barlow,
+    sans-serif;
+  fill: var(--suave);
+}
+.grafico path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.grafico path.media {
+  stroke: var(--asfalto);
+}
+.grafico path.menor {
+  stroke: var(--placa);
+}
+.grafico circle.menor {
+  fill: var(--placa);
+}
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-weight: 600;
+}
+.legenda .menor {
+  color: var(--placa);
+}
+
+@media (max-width: 22rem) {
+  .totem-linhas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 30rem) {
+  .grafico text {
+    font-size: 22px;
+  }
+}
+@media (min-width: 48rem) {
+  .abertura {
+    grid-template-columns: 1fr 22rem;
+    align-items: start;
+    gap: 2.5rem;
+  }
+  .placa {
+    padding: 1.75rem 2rem;
+    font-size: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
